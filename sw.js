@@ -1,5 +1,5 @@
 // Hải Đăng — service worker: cache giao diện, nhận thông báo đẩy
-const CACHE = 'haidang-v2';
+const CACHE = 'haidang-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './vendor/supabase.js'];
 
 self.addEventListener('install', (e) => {
