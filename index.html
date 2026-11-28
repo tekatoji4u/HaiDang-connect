@@ -184,15 +184,12 @@ html.glass .full{background:transparent;-webkit-backdrop-filter:blur(30px);backd
 .tabs{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:12px;margin-bottom:16px}
 .tabs button{flex:1;padding:10px;border-radius:9px;font-weight:600;color:var(--muted)}
 .tabs button.on{background:var(--accent);color:var(--onAccent)}
-.pins{display:flex;gap:16px;justify-content:center;margin:22px 0 30px}
-.pins i{width:14px;height:14px;border-radius:50%;border:2px solid var(--text)}
-.pins i.f{background:var(--text)}
-.pins.shake{animation:shake .4s}
+.bio{display:flex;flex-direction:column;align-items:center;gap:10px;margin:8px auto 22px;color:var(--accent);font-weight:600}
+.bio i{width:84px;height:84px;border-radius:24px;display:grid;place-items:center;background:var(--soft);font-style:normal}
+.bio svg{width:46px;height:46px;stroke-width:1.6}
+.bio:active i{background:var(--line)}
+.shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
-.pad{display:grid;grid-template-columns:repeat(3,76px);gap:16px 24px;justify-content:center}
-.pad button{width:76px;height:76px;border-radius:50%;background:var(--soft);font-size:1.8rem;font-weight:400}
-.pad button:active{background:var(--line)}
-.pad button.t{background:none;font-size:.95rem;color:var(--accent)}
 /* ---------- call ---------- */
 #call{position:fixed;inset:0;z-index:60;background:#000;color:#fff;display:flex;flex-direction:column;align-items:center}
 #call::before{content:"";position:absolute;inset:0;background:radial-gradient(80vmax 80vmax at 50% 0%,color-mix(in srgb,var(--g1) 70%,transparent),transparent 60%),radial-gradient(70vmax 70vmax at 50% 110%,color-mix(in srgb,var(--g3) 70%,transparent),transparent 60%),#05080a}
@@ -539,7 +536,7 @@ function showAuth(mode = 'login') {
     btn.disabled = true; btn.textContent = 'Đang xử lý…';
     try {
       if (su) await signUp(u, $('#aName').value.trim() || u, p, rec, email); else await signIn(u, p);
-      el.hidden = true; await enterApp();
+      el.hidden = true; await enterApp(true);
     } catch (x) { err.textContent = typeof x === 'string' ? x : x.message || 'Có lỗi xảy ra'; btn.disabled = false; btn.textContent = su ? 'Tạo tài khoản' : 'Đăng nhập'; }
   };
 }
@@ -616,7 +613,7 @@ function showForgot(prefill = '') {
           await callFn('hd-recover', { action: 'reset', method: 'otp', username: u, otp, password: pw, backup: id.backup, public_key: id.pubJwk });
         }
         await idb.del('priv:' + u).catch(() => {});
-        await signIn(u, p1); toast('Đã đặt lại mật khẩu'); el.hidden = true; await enterApp();
+        await signIn(u, p1); toast('Đã đặt lại mật khẩu'); el.hidden = true; await enterApp(true);
       } catch (x) { err.textContent = typeof x === 'string' ? x : x.message || 'Có lỗi xảy ra'; btn.disabled = false; btn.textContent = 'Đặt lại mật khẩu'; }
     };
   }
@@ -630,7 +627,7 @@ async function unlockKey(p) {
   const { data: b, error } = await sb.from('hd_key_backups').select('*').eq('user_id', S.me.id).single();
   if (error) throw 'Không tải được khoá bảo mật';
   let jwk; try { jwk = await unwrapBackup(b, p); } catch { throw 'Mật khẩu không đúng'; }
-  S.priv = await importPriv(jwk); await idb.set('priv:' + S.me.id, S.priv);
+  S.priv = await importPriv(jwk); await idb.set('priv:' + S.me.id, S.priv); await idb.set('kb:' + S.me.id, b).catch(() => {});
 }
 function showUnlock() {
   const el = $('#auth'); el.hidden = false;
@@ -638,7 +635,7 @@ function showUnlock() {
     <form id="uf">${pwField('uPass', 'Mật khẩu', 'current-password')}<div class="err" id="uErr"></div><button class="btn">Mở khoá</button></form>
     <button class="btn ghost" style="margin-top:10px" id="uOut">Đăng xuất</button><div class="pw">Powered by <b>Hải Đăng</b></div></div>`;
   $('#uOut').onclick = logout;
-  $('#uf').onsubmit = async (e) => { e.preventDefault(); try { await unlockKey($('#uPass').value); el.hidden = true; enterApp(); } catch (x) { $('#uErr').textContent = x; } };
+  $('#uf').onsubmit = async (e) => { e.preventDefault(); try { await unlockKey($('#uPass').value); el.hidden = true; enterApp(true); } catch (x) { $('#uErr').textContent = x; } };
 }
 async function logout() {
   if (!DEMO) {
@@ -646,34 +643,52 @@ async function logout() {
     await idb.del('priv:' + S.me?.id).catch(() => {});
     await sb.auth.signOut();
   }
-  localStorage.removeItem('hd_pin'); localStorage.removeItem('hd_cred');
+  ['hd_pin', 'hd_pin_salt', 'hd_cred', 'hd_lock'].forEach((k) => localStorage.removeItem(k));
   location.reload();
 }
 
-/* ===================== KHOÁ ỨNG DỤNG (PIN + FACE ID) ===================== */
-const lockOn = () => !!localStorage.hd_pin;
-const pinHash = (pin) => sha256hex('hd-pin|' + pin + '|' + (localStorage.hd_pin_salt || ''));
+/* ===================== KHOÁ ỨNG DỤNG (MẬT KHẨU + FACE ID / VÂN TAY) ===================== */
+const lockOn = () => !!(localStorage.hd_lock || localStorage.hd_pin);
+const bioName = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'Face ID / Touch ID' : /Mac/.test(navigator.platform) ? 'Touch ID' : 'vân tay / khuôn mặt';
+async function bioAvailable() { try { return !!window.PublicKeyCredential && (await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch { return false; } }
+// Kiểm tra mật khẩu tài khoản bằng cách giải mã bản sao khoá riêng (không gửi mật khẩu đi đâu)
+async function verifyPassword(p) {
+  if (DEMO) return p.length > 0;
+  const kbKey = 'kb:' + S.me.id;
+  const tryWith = async (b) => { try { await unwrapBackup(b, p); return true; } catch { return false; } };
+  const cached = await idb.get(kbKey).catch(() => null);
+  if (cached && (await tryWith(cached))) return true;
+  const { data } = await sb.from('hd_key_backups').select('*').eq('user_id', S.me.id).maybeSingle();
+  if (!data) return false;
+  await idb.set(kbKey, data).catch(() => {});
+  return tryWith(data);
+}
 let locking = null;
 function showLock() {
   if (locking) return locking;
   return (locking = new Promise((resolve) => {
-    const el = $('#lock'); el.hidden = false; let entry = '';
-    const hasFace = !!localStorage.hd_cred;
+    const el = $('#lock'); el.hidden = false;
+    const hasBio = !!localStorage.hd_cred;
+    const who = S.profile ? nm(S.profile) : '';
     el.innerHTML = `<div class="authbox" style="text-align:center"><div class="logo" style="width:64px;height:64px;border-radius:16px">${LOGO}</div>
-      <h1 style="font-size:1.3rem">Nhập mã PIN</h1><div class="pins" id="pins">${'<i></i>'.repeat(6)}</div>
-      <div class="pad">${[1,2,3,4,5,6,7,8,9].map((n) => `<button data-d="${n}">${n}</button>`).join('')}
-      <button class="t" data-f>${hasFace ? ICON('face') : ''}</button><button data-d="0">0</button><button class="t" data-x>Xoá</button></div></div>`;
-    const dots = () => el.querySelectorAll('#pins i').forEach((d, i) => d.classList.toggle('f', i < entry.length));
-    const done = () => { el.hidden = true; locking = null; resolve(); };
-    el.querySelectorAll('[data-d]').forEach((b) => (b.onclick = async () => {
-      if (entry.length >= 6) return; entry += b.dataset.d; dots();
-      if (entry.length === 6) {
-        if ((await pinHash(entry)) === localStorage.hd_pin) return done();
-        const p = $('#pins'); p.classList.add('shake'); setTimeout(() => { p.classList.remove('shake'); entry = ''; dots(); }, 420);
-      }
-    }));
-    el.querySelector('[data-x]').onclick = () => { entry = entry.slice(0, -1); dots(); };
-    el.querySelector('[data-f]').onclick = async () => { if (hasFace && (await faceGet())) done(); };
+      <h1 style="font-size:1.4rem">Hải Đăng đang khoá</h1><p class="sub">${esc(who)}</p>
+      ${hasBio ? `<button class="bio" id="lkBio"><i>${ICON('face')}</i>Mở khoá bằng ${bioName}</button>` : ''}
+      <form id="lkForm" style="text-align:left">${pwField('lkPass', 'Mật khẩu tài khoản', 'current-password')}<div class="err" id="lkErr"></div><button class="btn" id="lkBtn">Mở khoá</button></form>
+      <button class="linkbtn" id="lkOut">Quên mật khẩu? Đăng xuất</button>
+      <div class="pw">Powered by <b>Hải Đăng</b></div></div>`;
+    const done = () => { el.hidden = true; el.innerHTML = ''; locking = null; resolve(); };
+    const bio = async () => { if (await faceGet()) done(); };
+    if (hasBio) { $('#lkBio').onclick = bio; setTimeout(bio, 350); } // tự hỏi Face ID khi mở
+    else setTimeout(() => $('#lkPass')?.focus(), 300);
+    $('#lkOut').onclick = () => { if (confirm('Đăng xuất khỏi thiết bị này? Bạn có thể dùng "Quên mật khẩu" ở màn hình đăng nhập.')) logout(); };
+    $('#lkForm').onsubmit = async (e) => {
+      e.preventDefault(); const btn = $('#lkBtn'), p = $('#lkPass').value; if (!p) return;
+      btn.disabled = true; btn.textContent = 'Đang kiểm tra…';
+      if (await verifyPassword(p)) return done();
+      btn.disabled = false; btn.textContent = 'Mở khoá';
+      $('#lkErr').textContent = 'Mật khẩu không đúng'; $('#lkForm').classList.add('shake'); setTimeout(() => $('#lkForm')?.classList.remove('shake'), 420);
+      $('#lkPass').select();
+    };
   }));
 }
 async function faceCreate() {
@@ -684,7 +699,7 @@ async function faceCreate() {
       pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
       authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged' }, timeout: 60000 } });
     localStorage.hd_cred = b64(cred.rawId); return true;
-  } catch { toast('Thiết bị không hỗ trợ hoặc bạn đã huỷ'); return false; }
+  } catch { toast(`Không bật được ${bioName}. Thiết bị chưa hỗ trợ hoặc bạn đã huỷ.`, 3500); return false; }
 }
 async function faceGet() {
   try {
@@ -692,24 +707,28 @@ async function faceGet() {
     return true;
   } catch { return false; }
 }
-function setPinFlow() {
-  let first = null;
-  const close = sheet(`<h2>Đặt mã PIN 6 số</h2><input class="field" id="pinIn" inputmode="numeric" maxlength="6" type="password" placeholder="••••••" style="text-align:center;font-size:1.6rem;letter-spacing:.5em"><div class="err" id="pinErr"></div><button class="btn" id="pinOk">Tiếp tục</button>`, {
-    onMount(el) {
-      const inp = $('#pinIn', el); setTimeout(() => inp.focus(), 300);
-      $('#pinOk', el).onclick = async () => {
-        const v = inp.value;
-        if (!/^\d{6}$/.test(v)) return ($('#pinErr', el).textContent = 'Nhập đủ 6 chữ số');
-        if (!first) { first = v; inp.value = ''; $('h2', el).textContent = 'Nhập lại mã PIN'; $('#pinErr', el).textContent = ''; return; }
-        if (first !== v) { first = null; inp.value = ''; $('h2', el).textContent = 'Đặt mã PIN 6 số'; return ($('#pinErr', el).textContent = 'Không khớp, thử lại'); }
-        localStorage.hd_pin_salt = b64(crypto.getRandomValues(new Uint8Array(12)));
-        localStorage.hd_pin = await pinHash(v); close(); toast('Đã bật khoá ứng dụng'); openSettings();
+async function enableLockFlow() {
+  const canBio = await bioAvailable();
+  sheet(`<h2>Bật khoá ứng dụng</h2><p class="note" style="margin-top:-6px">Mỗi lần mở app sẽ cần mật khẩu tài khoản${canBio ? ` hoặc ${bioName}` : ''}.</p>
+    <form id="elForm">${pwField('elPass', 'Nhập mật khẩu tài khoản để xác nhận', 'current-password')}
+    ${canBio ? `<div class="group" style="margin-bottom:12px"><button type="button" class="item" id="elBio"><span class="ic">${ICON('face')}</span><span class="grow">Dùng ${bioName}</span><span class="sw on"></span></button></div>` : '<p class="note">Thiết bị này chưa hỗ trợ Face ID / vân tay cho web app, sẽ dùng mật khẩu.</p>'}
+    <div class="err" id="elErr"></div><button class="btn" id="elBtn">Bật khoá</button></form>`, {
+    onMount(el, close) {
+      let useBio = canBio;
+      setTimeout(() => $('#elPass', el)?.focus(), 320);
+      $('#elBio', el) && ($('#elBio', el).onclick = () => { useBio = !useBio; $('#elBio .sw', el).classList.toggle('on', useBio); });
+      $('#elForm', el).onsubmit = async (e) => {
+        e.preventDefault(); const btn = $('#elBtn', el); btn.disabled = true;
+        if (!(await verifyPassword($('#elPass', el).value))) { $('#elErr', el).textContent = 'Mật khẩu không đúng'; btn.disabled = false; return; }
+        if (useBio && !(await faceCreate())) { btn.disabled = false; return; }
+        localStorage.hd_lock = '1'; localStorage.removeItem('hd_pin'); localStorage.removeItem('hd_pin_salt');
+        close(); toast('Đã bật khoá ứng dụng'); setTimeout(openSettings, 320);
       };
     } });
 }
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) S.hiddenAt = Date.now();
-  else if (lockOn() && S.hiddenAt && Date.now() - S.hiddenAt > 60000 && Call.state === 'idle' && S.me) showLock();
+  else if (lockOn() && S.hiddenAt && Date.now() - S.hiddenAt > (prefs.lockAfter ?? 60) * 1000 && Call.state === 'idle' && S.me) showLock();
 });
 
 /* ===================== VÀO ỨNG DỤNG ===================== */
@@ -725,8 +744,8 @@ async function boot() {
   if (!S.priv) return showUnlock();
   enterApp();
 }
-async function enterApp() {
-  if (lockOn()) await showLock();
+async function enterApp(fromAuth = false) {
+  if (lockOn() && !fromAuth) await showLock();
   $('#app').hidden = false;
   if (!DEMO) {
     const { data: prof } = await sb.from('hd_profiles').select('*').eq('id', S.me.id).single();
@@ -1011,21 +1030,23 @@ function openSettings() {
       <button class="item" data-s="push"><span class="ic">${ICON('bell')}</span><span class="grow">Thông báo đẩy<small>${pushOk ? 'Đã bật trên thiết bị này' : isIOS && !standalone ? 'Cần thêm app vào Màn hình chính trước' : 'Nhấn để bật'}</small></span>${sw(pushOk)}</button>
       <button class="item" data-s="hide"><span class="ic">${ICON('eye')}</span><span class="grow">Ẩn tên người gửi<small>Thông báo chỉ hiện “Bạn có tin nhắn mới”</small></span>${sw(S.profile.hide_push_sender)}</button></div>
     <h3>Bảo mật</h3><div class="group">
-      <button class="item" data-s="pin"><span class="ic">${ICON('lock')}</span><span class="grow">Khoá ứng dụng bằng mã PIN<small>Tự khoá khi rời app quá 1 phút</small></span>${sw(lockOn())}</button>
-      ${lockOn() ? `<button class="item" data-s="face"><span class="ic">${ICON('face')}</span><span class="grow">Mở khoá bằng Face ID / Touch ID</span>${sw(!!localStorage.hd_cred)}</button>` : ''}
+      <button class="item" data-s="lock"><span class="ic">${ICON('lock')}</span><span class="grow">Khoá ứng dụng<small>Mở bằng mật khẩu tài khoản hoặc ${bioName}</small></span>${sw(lockOn())}</button>
+      ${lockOn() ? `<button class="item" data-s="face"><span class="ic">${ICON('face')}</span><span class="grow">Mở khoá bằng ${bioName}</span>${sw(!!localStorage.hd_cred)}</button>
+      <div class="item"><span class="ic">${ICON('timer')}</span><span class="grow">Tự khoá sau</span><div class="seg" id="laSeg" style="width:190px">${[[0, 'Ngay'], [60, '1 phút'], [300, '5 phút']].map(([v, l]) => `<button data-v="${v}" class="${(prefs.lockAfter ?? 60) == v ? 'on' : ''}">${l}</button>`).join('')}</div></div>` : ''}
       <div class="item"><span class="ic">${ICON('shield')}</span><span class="grow">Mã hoá đầu-cuối<small>ECDH P-256 + AES-256-GCM. Máy chủ chỉ lưu bản mã hoá.</small></span></div></div>
     <h3>Tài khoản</h3><div class="group"><button class="item danger" data-s="out"><span class="ic">${ICON('out')}</span><span class="grow">Đăng xuất</span></button></div>
     <div class="pw">Powered by <b>Hải Đăng</b> · v1.0</div>`, {
     onMount(el, close) {
       el.querySelectorAll('[data-th]').forEach((b) => (b.onclick = () => { prefs.theme = b.dataset.th; savePrefs(); applyTheme(); el.querySelectorAll('[data-th]').forEach((x) => x.classList.toggle('on', x === b)); }));
+      el.querySelectorAll('#laSeg button').forEach((b) => (b.onclick = () => { prefs.lockAfter = +b.dataset.v; savePrefs(); el.querySelectorAll('#laSeg button').forEach((x) => x.classList.toggle('on', x === b)); }));
       el.querySelectorAll('#fsSeg button').forEach((b) => (b.onclick = () => { prefs.fs = +b.dataset.v; savePrefs(); applyTheme(); el.querySelectorAll('#fsSeg button').forEach((x) => x.classList.toggle('on', x === b)); }));
       el.querySelectorAll('[data-s]').forEach((b) => (b.onclick = async () => {
         const s = b.dataset.s, flip = () => b.querySelector('.sw')?.classList.toggle('on');
         if (s === 'glass') { prefs.glass = !prefs.glass; savePrefs(); applyTheme(); flip(); }
         if (s === 'push') { await enablePush(); }
         if (s === 'hide') { S.profile.hide_push_sender = !S.profile.hide_push_sender; flip(); if (!DEMO) await sb.from('hd_profiles').update({ hide_push_sender: S.profile.hide_push_sender }).eq('id', S.me.id); }
-        if (s === 'pin') { if (lockOn()) { localStorage.removeItem('hd_pin'); localStorage.removeItem('hd_cred'); toast('Đã tắt khoá ứng dụng'); openSettings(); } else { close(); setPinFlow(); } }
-        if (s === 'face') { if (localStorage.hd_cred) { localStorage.removeItem('hd_cred'); flip(); } else if (await faceCreate()) { flip(); toast('Đã bật mở khoá sinh trắc học'); } }
+        if (s === 'lock') { if (lockOn()) { ['hd_lock', 'hd_pin', 'hd_pin_salt', 'hd_cred'].forEach((k) => localStorage.removeItem(k)); toast('Đã tắt khoá ứng dụng'); openSettings(); } else { close(); setTimeout(enableLockFlow, 320); } }
+        if (s === 'face') { if (localStorage.hd_cred) { localStorage.removeItem('hd_cred'); flip(); toast(`Đã tắt ${bioName}`); } else if (await faceCreate()) { flip(); toast(`Đã bật ${bioName}`); } }
         if (s === 'out') { if (confirm('Đăng xuất khỏi thiết bị này?')) logout(); }
       }));
     } });

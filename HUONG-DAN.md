@@ -56,7 +56,7 @@ TURN: [{ urls: 'turn:global.relay.metered.ca:443?transport=tcp', username: '...'
 - **Quên mật khẩu:** nếu đã đặt câu hỏi bảo mật, trả lời đúng là lấy lại được cả mật khẩu lẫn tin nhắn cũ (khoá riêng còn được mã hoá thêm một bản bằng câu trả lời). Nếu chỉ dùng email, bạn lấy lại được tài khoản, nhưng tin nhắn cũ sẽ không đọc lại được. Sai 5 lần thì tạm khoá khôi phục 15 phút.
 - Tín hiệu cuộc gọi cũng được mã hoá; cuộc gọi WebRTC tự mã hoá DTLS-SRTP.
 - Thông báo đẩy không chứa nội dung tin nhắn. Có thể bật "Ẩn tên người gửi".
-- Khoá app bằng mã PIN 6 số, kèm Face ID/Touch ID.
+- Khoá app: mở bằng mật khẩu tài khoản hoặc Face ID / Touch ID / vân tay; chọn tự khoá ngay, sau 1 phút hoặc 5 phút.
 - Tin nhắn tự huỷ (1 giờ / 1 ngày / 7 ngày) và **mã an toàn** để xác minh người đối diện.
 
 ## Giới hạn của bản PWA
