@@ -104,6 +104,7 @@ html.glass .search,html.glass .field{background:color-mix(in srgb,var(--text) 9%
 .who b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .who small{display:block;color:var(--muted);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .msgs{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 8px;display:flex;flex-direction:column;gap:2px}
+.msgs>*{flex-shrink:0}
 .e2e{align-self:center;margin:6px 0 10px;font-size:.75rem;color:var(--muted);display:flex;gap:6px;align-items:center;text-align:center;max-width:300px}
 .day{align-self:center;font-size:.74rem;color:var(--muted);margin:12px 0 6px;font-weight:500}
 .b{max-width:min(78%,520px);padding:8px 12px 6px;border-radius:var(--r);line-height:1.38;word-wrap:break-word;white-space:pre-wrap;position:relative;animation:pop .22s ease-out}
@@ -120,6 +121,77 @@ html.glass .search,html.glass .field{background:color-mix(in srgb,var(--text) 9%
 .ttlbar{align-self:center;font-size:.74rem;color:var(--accent);display:flex;gap:6px;align-items:center;margin-bottom:6px}
 @keyframes pop{from{transform:scale(.92);opacity:0}}
 .composer{display:flex;align-items:flex-end;gap:8px;padding:8px 10px calc(var(--sb) + 8px);border-top:1px solid var(--line)}
+.cbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--accent);flex:none}
+.cbtn:active{background:var(--soft)}
+.cbtn svg{width:24px;height:24px}
+#attBtn svg{width:26px;height:26px;stroke-width:2.2}
+.rbar{display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.rbar .rt{flex:1;min-width:0;border-left:3px solid var(--accent);padding-left:8px}
+.rbar .rt b{display:block;color:var(--accent);font-size:.78rem}
+.rbar .rt span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recbar{display:flex;align-items:center;gap:12px;padding:10px 12px calc(var(--sb) + 10px);border-top:1px solid var(--line)}
+.recbar .dotrec{width:12px;height:12px;border-radius:50%;background:#ff3b30;animation:blink 1s infinite}
+.recbar .rtime{flex:1;font-variant-numeric:tabular-nums;font-weight:600}
+@keyframes blink{50%{opacity:.25}}
+.b{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.b a{color:inherit;text-decoration:underline}
+.b.emoji{background:none!important;font-size:2.6rem;line-height:1.15;padding:0 2px}
+.b.emoji time{color:var(--muted)}
+.b .q{display:block;margin:-2px -4px 6px;padding:6px 8px;border-radius:12px;background:color-mix(in srgb,currentColor 12%,transparent);font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.b .q b{display:block;font-size:.74rem;opacity:.85}
+.b .ed{font-size:.66rem;opacity:.65;margin-right:6px}
+.b.media{padding:0;overflow:hidden;background:var(--in)!important;cursor:pointer;line-height:0}
+.b.media img{display:block;width:min(240px,62vw);max-height:340px;object-fit:cover}
+.b.media .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff}
+.b.media .play svg{width:46px;height:46px;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
+.b.media time{position:absolute;right:8px;bottom:6px;color:#fff;opacity:.9;text-shadow:0 1px 4px rgba(0,0,0,.6);line-height:1}
+.b.media .ph{width:200px;height:140px;display:grid;place-items:center}
+.b.doc{display:flex;align-items:center;gap:10px;white-space:normal;cursor:pointer;min-width:200px}
+.b.doc .fi{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,currentColor 15%,transparent);flex:none}
+.b.doc .fn{font-weight:600;word-break:break-all;display:block;max-width:220px}
+.b.doc small{opacity:.75;font-size:.76rem}
+.b.voice{display:flex;align-items:center;gap:10px;min-width:210px;white-space:normal}
+.b.voice .vp{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,currentColor 18%,transparent);flex:none}
+.b.voice .vp svg{width:18px;height:18px}
+.b.voice .vtrack{flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,currentColor 25%,transparent);overflow:hidden}
+.b.voice .vtrack i{display:block;height:100%;width:0;background:currentColor}
+.b.voice .vd{font-size:.78rem;opacity:.8;font-variant-numeric:tabular-nums}
+.spin{width:22px;height:22px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .8s linear infinite;display:inline-block}
+.b.media .spin{position:absolute;left:50%;top:50%;margin:-11px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rx{position:absolute;top:-14px;padding:2px 6px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:.8rem;line-height:1.2;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.b.me .rx{left:-10px}.b.them .rx{right:-10px}
+.b.hasrx{margin-top:14px}
+.unsent{align-self:center;font-size:.74rem;color:var(--muted);font-style:italic;margin:4px 0}
+.typing{align-self:flex-start;background:var(--in);border-radius:var(--r);border-bottom-left-radius:6px;padding:12px 14px;display:flex;gap:4px;margin:2px 0 6px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--inText);opacity:.5;animation:tdot 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes tdot{30%{opacity:1;transform:translateY(-3px)}}
+.flash{animation:flash 1s}
+@keyframes flash{30%{filter:brightness(1.5)}}
+.ctx{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px}
+.ctx .cbg{position:absolute;inset:0;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);animation:fade .2s}
+.ctx .cbox{position:relative;display:flex;flex-direction:column;gap:10px;width:min(360px,100%);animation:pop .2s ease-out}
+.ctx .cbox.me{align-items:flex-end}.ctx .cbox.them{align-items:flex-start}
+.rxbar{display:flex;gap:4px;padding:6px;border-radius:30px;background:var(--surface);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.rxbar button{width:44px;height:44px;border-radius:50%;font-size:1.5rem;display:grid;place-items:center}
+.rxbar button.on{background:var(--accent)}
+.ctx .cprev{max-width:100%;pointer-events:none}
+.ctx .cprev .b{max-width:100%;animation:none}
+.cmenu{min-width:220px;border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.cmenu button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:13px 16px;border-bottom:1px solid var(--line);text-align:left}
+.cmenu button:last-child{border-bottom:0}
+.cmenu button.danger{color:#ff453a}
+.cmenu svg{width:20px;height:20px}
+@keyframes fade{from{opacity:0}}
+.viewer{position:fixed;inset:0;z-index:80;background:#000;display:flex;flex-direction:column;animation:fade .2s}
+.vbar{display:flex;align-items:center;gap:10px;padding:calc(var(--st) + 8px) 10px 8px;color:#fff}
+.vbar span{flex:1;text-align:center;font-size:.85rem;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbar button{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff}
+.vbody{flex:1;display:grid;place-items:center;min-height:0;padding-bottom:var(--sb);position:relative}
+.vbody img,.vbody video{max-width:100%;max-height:100%;object-fit:contain}
+.vbody .spin{position:absolute}
+.attsheet .item .ic svg{width:22px;height:22px}
 .composer textarea{flex:1;resize:none;max-height:140px;min-height:40px;padding:9px 14px;border-radius:20px;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 60%,transparent);outline:0;line-height:1.35}
 .send{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--onAccent);display:grid;place-items:center;flex:none;transition:opacity .2s,transform .2s}
 .send:disabled{opacity:.35;transform:scale(.9)}
@@ -196,7 +268,13 @@ html.glass .full{background:transparent;-webkit-backdrop-filter:blur(30px);backd
 #rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
 #call.video.active #rv{opacity:1}
 #lv{position:absolute;right:16px;top:calc(var(--st) + 16px);width:min(28vw,150px);aspect-ratio:3/4;object-fit:cover;border-radius:16px;background:#111;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:scaleX(-1);z-index:3}
-#call:not(.video) #lv{display:none}
+#call:not(.video) #lv,#call.novid #lv{display:none}
+#lv{transition:top .25s,left .25s,right .25s,bottom .25s;touch-action:none}
+#call.c-tl #lv{left:16px;right:auto}#call.c-bl #lv{left:16px;right:auto;top:auto;bottom:calc(var(--sb) + 150px)}#call.c-br #lv{top:auto;bottom:calc(var(--sb) + 150px)}
+#call.swap #lv{inset:0!important;width:100%;height:100%;aspect-ratio:auto;border-radius:0;z-index:0;box-shadow:none}
+#call.swap.active #rv{opacity:1;inset:auto;right:16px;top:calc(var(--st) + 16px);width:min(28vw,150px);height:auto;aspect-ratio:3/4;border-radius:16px;z-index:3;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#call.hidectl .call-ctl,#call.hidectl .call-info,#call.hidectl .callpw{opacity:0;pointer-events:none}
+.call-ctl,.call-info,.callpw{transition:opacity .3s}
 .call-info{position:relative;z-index:2;margin-top:calc(var(--st) + 12vh);text-align:center;transition:all .3s}
 #call.video.active .call-info{margin-top:calc(var(--st) + 14px);align-self:flex-start;text-align:left;padding-left:18px}
 #call.video.active .call-av{display:none}
@@ -238,10 +316,21 @@ html.glass #toast{background:color-mix(in srgb,var(--elev) 70%,transparent);-web
         <button class="ibtn" data-act="call-video" aria-label="Gọi video"><svg class="i"><use href="#i-video"/></svg></button>
       </header>
       <div class="msgs" id="msgs"></div>
+      <div class="rbar surf" id="rbar" hidden></div>
       <form class="composer" id="composer">
+        <button type="button" class="cbtn" id="attBtn" aria-label="Đính kèm"><svg class="i"><use href="#i-plus"/></svg></button>
         <textarea id="txt" rows="1" placeholder="Tin nhắn mã hoá"></textarea>
-        <button class="send" id="sendBtn" disabled aria-label="Gửi"><svg class="i"><use href="#i-up"/></svg></button>
+        <button type="button" class="cbtn" id="micBtn" aria-label="Ghi âm"><svg class="i"><use href="#i-mic"/></svg></button>
+        <button class="send" id="sendBtn" hidden aria-label="Gửi"><svg class="i"><use href="#i-up"/></svg></button>
       </form>
+      <div class="recbar surf" id="recbar" hidden>
+        <button type="button" class="cbtn" id="recCancel" aria-label="Huỷ ghi âm"><svg class="i"><use href="#i-trash"/></svg></button>
+        <span class="dotrec"></span><span class="rtime" id="recTime">0:00</span>
+        <button type="button" class="send" id="recSend" aria-label="Gửi ghi âm"><svg class="i"><use href="#i-up"/></svg></button>
+      </div>
+      <input type="file" id="pickMedia" accept="image/*,video/*" multiple hidden>
+      <input type="file" id="pickCam" accept="image/*" capture="environment" hidden>
+      <input type="file" id="pickFile" multiple hidden>
     </div>
     <div id="empty"><div class="logo" data-logo></div><div>Chọn một cuộc trò chuyện để bắt đầu</div><div class="pw">Powered by <b>Hải Đăng</b></div></div>
   </section>
@@ -289,6 +378,17 @@ html.glass #toast{background:color-mix(in srgb,var(--elev) 70%,transparent);-web
   <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></symbol>
   <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
   <symbol id="i-face" viewBox="0 0 24 24"><path d="M7 3H5a2 2 0 0 0-2 2v2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M9 9h.01M15 9h.01M9.5 15a3.5 3.5 0 0 0 5 0M12 9v3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4.5" width="4" height="15" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
   <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 8 10 8c1.9 0 3.6-.6 5-1.5M3 3l18 18M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
@@ -422,7 +522,7 @@ async function safetyNumber(a, b) {
 }
 
 /* ===================== TRẠNG THÁI ===================== */
-const S = { me: null, profile: null, priv: null, convs: [], profiles: new Map(), msgs: new Map(), last: new Map(), unread: new Map(), keys: new Map(), active: null, out: new Map(), hiddenAt: 0, ended: new Set() };
+const S = { me: null, profile: null, priv: null, convs: [], profiles: new Map(), msgs: new Map(), last: new Map(), unread: new Map(), keys: new Map(), active: null, out: new Map(), hiddenAt: 0, ended: new Set(), typing: new Map(), editing: null, replyTo: null };
 let sb = null;
 const otherId = (c) => (c.user_a === S.me.id ? c.user_b : c.user_a);
 const convOf = (id) => S.convs.find((c) => c.id === id);
@@ -775,6 +875,7 @@ async function loadConvs() {
   const { data: recent } = await sb.from('hd_messages').select('*').order('created_at', { ascending: false }).limit(400);
   S.last.clear(); S.unread.clear();
   for (const m of recent || []) {
+    if (m.kind === 'meta') continue;
     if (!S.last.has(m.conversation_id)) S.last.set(m.conversation_id, m);
     if (m.sender_id !== S.me.id && !m.read_at) S.unread.set(m.conversation_id, (S.unread.get(m.conversation_id) || 0) + 1);
   }
@@ -815,6 +916,8 @@ function onMsgUpdate(row) {
 function addMsg(m, incoming) {
   const conv = convOf(m.conversation_id);
   if (S.msgs.has(m.conversation_id)) S.msgs.get(m.conversation_id).push(m);
+  if (incoming) S.typing.delete(m.conversation_id);
+  if (m.kind === 'meta') { if (S.active?.id === m.conversation_id) renderMsgs(); return; }
   S.last.set(m.conversation_id, m);
   if (conv) { conv.last_message_at = m.created_at; S.convs.sort((a, b) => b.last_message_at.localeCompare(a.last_message_at)); }
   const viewing = S.active?.id === m.conversation_id && !document.hidden;
@@ -842,6 +945,7 @@ function updateBadge() {
 /* ===================== MÀN HÌNH CHÍNH (BỐ CỤC B) ===================== */
 function preview(m) {
   if (!m?.body) return '';
+  if (m.body.t === 'file') { const b = m.body; return b.voice ? '🎤 Tin nhắn thoại' : isImg(b.mime) ? '📷 Hình ảnh' : b.mime?.startsWith('video/') ? '🎬 Video' : '📎 ' + (b.name || 'Tệp'); }
   if (m.body.t === 'call') return (m.body.video ? 'Cuộc gọi video' : 'Cuộc gọi thoại') + (m.body.status === 'missed' ? ' nhỡ' : m.body.status === 'declined' ? ' bị từ chối' : '');
   return m.body.text || '';
 }
@@ -859,7 +963,8 @@ function renderHome() {
   const quick = S.convs.slice(0, 12).map((c) => { const p = S.profiles.get(otherId(c)); return `<button class="qi" data-act="quick" data-c="${c.id}">${avatar(p, 56)}<span>${esc((p?.display_name || p?.username || '').split(' ').slice(-1)[0])}</span></button>`; }).join('');
   const rows = convs.map((c) => {
     const p = S.profiles.get(otherId(c)), m = S.last.get(c.id), un = S.unread.get(c.id) || 0;
-    const pre = m ? (m.sender_id === S.me.id ? 'Bạn: ' : '') + preview(m) : 'Bắt đầu trò chuyện';
+    const typing = S.typing.get(c.id) > Date.now() - 5000;
+    const pre = typing ? 'Đang soạn tin…' : m ? (m.sender_id === S.me.id ? 'Bạn: ' : '') + preview(m) : 'Bắt đầu trò chuyện';
     return `<button class="row ${S.active?.id === c.id ? 'sel' : ''}" data-act="open" data-c="${c.id}">${avatar(p)}<div class="rmain"><div class="rtop"><b>${esc(nm(p))}</b><time>${m ? fmtTime(m.created_at) : ''}</time></div><div class="rsub"><span style="${un ? 'color:var(--text);font-weight:500' : ''}">${esc(pre)}</span>${un ? `<i class="dot">${un > 99 ? '99+' : un}</i>` : ''}</div></div></button>`;
   }).join('');
   $('#list').innerHTML = (S.convs.length && !q ? `<div class="sec">Gọi nhanh</div><div class="quick">${quick}</div><div class="sec">Tin nhắn</div>` : '')
@@ -871,6 +976,7 @@ $('#q').addEventListener('input', renderHome);
 /* ===================== MÀN HÌNH CHAT ===================== */
 async function openChat(cid) {
   const conv = convOf(cid); if (!conv) return;
+  if (S.active?.id !== cid) { S.editing = null; S.replyTo = null; if (!Rec.mr) { txt.value = ''; txt.style.height = 'auto'; } setRbar(); syncComposer(); }
   S.active = conv; $('#chat').classList.add('open');
   renderChatHead(); renderHome();
   if (!S.msgs.has(cid)) {
@@ -888,53 +994,312 @@ function renderChatHead() {
   const p = S.profiles.get(otherId(S.active));
   $('#who').innerHTML = `${avatar(p, 38)}<div style="min-width:0"><b>${esc(nm(p))}</b><small>@${esc(p?.username)} · ${ICON('lock').replace('class="i"', 'class="i" style="width:11px;height:11px;vertical-align:-1px"')} Mã hoá đầu-cuối</small></div>`;
 }
-function bubble(m, mine, tail) {
-  if (m.body?.t === 'call') {
-    const b = m.body, st = b.status === 'missed' ? (mine ? 'Không trả lời' : 'Cuộc gọi nhỡ') : b.status === 'declined' ? 'Bị từ chối' : b.status === 'cancelled' ? 'Đã huỷ' : dur(b.dur || 0);
-    return `<div class="b call ${mine ? 'me' : 'them'} ${tail ? 'tail' : ''}"><span class="ci">${ICON(b.video ? 'video' : 'phone')}</span><div><b>${b.video ? 'Cuộc gọi video' : 'Cuộc gọi thoại'}</b><small>${st} · ${hhmm(m.created_at)}</small></div><button data-act="${b.video ? 'call-video' : 'call-audio'}">Gọi lại</button></div>`;
+/* ---------- Cảm xúc, sửa, thu hồi (lưu dạng tin "meta" đã mã hoá) ---------- */
+const EMO = ['❤️', '👍', '👎', '😂', '‼️', '❓'];
+function metaState(all) {
+  const byId = new Map(all.map((m) => [m.id, m])), rx = new Map(), edits = new Map(), unsent = new Set();
+  for (const m of all) {
+    if (m.kind !== 'meta' || !m.body) continue;
+    const b = m.body, tgt = byId.get(b.target);
+    if (b.t === 'react') { if (!rx.has(b.target)) rx.set(b.target, new Map()); const mm = rx.get(b.target); if (EMO.includes(b.emoji)) mm.set(m.sender_id, b.emoji); else mm.delete(m.sender_id); }
+    else if (b.t === 'edit' && tgt && tgt.sender_id === m.sender_id && typeof b.text === 'string') edits.set(b.target, b.text);
+    else if (b.t === 'unsend' && (!tgt || tgt.sender_id === m.sender_id)) unsent.add(b.target);
   }
-  return `<div class="b ${mine ? 'me' : 'them'} ${tail ? 'tail' : ''}">${esc(m.body?.text)}<time>${hhmm(m.created_at)}</time></div>`;
+  return { rx, edits, unsent };
+}
+const isImg = (mime) => typeof mime === 'string' && mime.startsWith('image/') && mime !== 'image/svg+xml';
+const safeThumb = (t) => (typeof t === 'string' && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(t) ? t : '');
+const fmtSize = (n) => (n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB');
+const linkify = (h) => h.replace(/(https?:\/\/[^\s<]+[^\s<.,;:!?)\]'"])/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+const emojiOnly = (t) => t && t.length <= 12 && /^(\p{Extended_Pictographic}|\p{Emoji_Component}|‍|️|\s)+$/u.test(t) && !/^[\d#*\s]+$/.test(t);
+function bubble(m, mine, tail, st) {
+  const b = m.body || {}, rx = st.rx.get(m.id), rxs = rx && rx.size ? [...rx.values()] : [];
+  const rxHtml = rxs.length ? `<span class="rx">${rxs.join('')}</span>` : '';
+  const cls = `b ${mine ? 'me' : 'them'} ${tail ? 'tail' : ''} ${rxs.length ? 'hasrx' : ''}`, mid = `data-mid="${esc(m.id)}"`, tm = `<time>${hhmm(m.created_at)}</time>`;
+  if (b.t === 'call') {
+    const st2 = b.status === 'missed' ? (mine ? 'Không trả lời' : 'Cuộc gọi nhỡ') : b.status === 'declined' ? 'Bị từ chối' : b.status === 'cancelled' ? 'Đã huỷ' : dur(b.dur || 0);
+    return `<div class="${cls} call" ${mid}><span class="ci">${ICON(b.video ? 'video' : 'phone')}</span><div><b>${b.video ? 'Cuộc gọi video' : 'Cuộc gọi thoại'}</b><small>${st2} · ${hhmm(m.created_at)}</small></div><button data-act="${b.video ? 'call-video' : 'call-audio'}">Gọi lại</button>${rxHtml}</div>`;
+  }
+  if (b.t === 'file') {
+    const spin = m.pending ? '<i class="spin"></i>' : '';
+    if (b.voice) return `<div class="${cls} voice" ${mid} data-voice="${esc(m.id)}"><button class="vp" aria-label="Phát">${ICON('play')}</button><div class="vtrack"><i></i></div><span class="vd">${dur(b.dur || 0)}</span>${m.pending ? '<i class="spin" style="width:16px;height:16px"></i>' : ''}${rxHtml}</div>`;
+    const th = safeThumb(b.thumb), ar = b.w && b.h ? `aspect-ratio:${+b.w}/${+b.h}` : '';
+    if (isImg(b.mime)) return `<div class="${cls} media" ${mid} data-view="${esc(m.id)}">${th ? `<img src="${th}" style="${ar}" alt="">` : `<div class="ph">${ICON('image')}</div>`}${spin}${tm}${rxHtml}</div>`;
+    if (b.mime?.startsWith('video/')) return `<div class="${cls} media" ${mid} data-view="${esc(m.id)}">${th ? `<img src="${th}" style="${ar}" alt="">` : '<div class="ph"></div>'}<span class="play">${ICON('play')}</span>${spin}${tm}${rxHtml}</div>`;
+    return `<div class="${cls} doc" ${mid} data-dl="${esc(m.id)}"><span class="fi">${ICON('file')}</span><div><span class="fn">${esc(b.name)}</span><small>${fmtSize(b.size || 0)}${m.pending ? ' · đang gửi…' : ''}</small></div>${rxHtml}</div>`;
+  }
+  const edited = st.edits.has(m.id), text = edited ? st.edits.get(m.id) : b.text || '';
+  let q = '';
+  if (b.reply && typeof b.reply === 'object') { const who = b.reply.who === S.me.id ? 'Bạn' : nm(S.profiles.get(b.reply.who)); q = `<span class="q" data-goto="${esc(b.reply.id)}"><b>${esc(who)}</b>${esc(String(b.reply.snip || '').slice(0, 120))}</span>`; }
+  const big = !q && emojiOnly(text) ? 'emoji' : '';
+  return `<div class="${cls} ${big}" ${mid}>${q}${linkify(esc(text))}<time>${edited ? '<span class="ed">Đã sửa</span>' : ''}${hhmm(m.created_at)}</time>${rxHtml}</div>`;
 }
 function renderMsgs(scroll) {
   const box = $('#msgs'), conv = S.active; if (!conv) return;
   const near = box.scrollHeight - box.scrollTop - box.clientHeight < 120;
-  const now = Date.now(), list = (S.msgs.get(conv.id) || []).filter((m) => !m.expires_at || new Date(m.expires_at) > now);
-  let html = `<div class="e2e">${ICON('lock')}<span>Tin nhắn và cuộc gọi được mã hoá đầu-cuối. Chỉ hai người trong cuộc trò chuyện đọc được.</span></div>`;
+  const now = Date.now(), all = S.msgs.get(conv.id) || [], st = metaState(all);
+  const list = all.filter((m) => m.kind !== 'meta' && (!m.expires_at || new Date(m.expires_at) > now));
+  let html = `<div class="e2e">${ICON('lock')}<span>Tin nhắn, ảnh, tệp và cuộc gọi được mã hoá đầu-cuối. Chỉ hai người trong cuộc trò chuyện xem được.</span></div>`;
   if (conv.ttl_seconds) html += `<div class="ttlbar">${ICON('timer')} Tin nhắn tự huỷ sau ${TTL[conv.ttl_seconds] || conv.ttl_seconds + ' giây'}</div>`;
   let lastDay = '';
-  list.forEach((m, i) => {
+  const vis = list;
+  vis.forEach((m, i) => {
     const d = new Date(m.created_at), day = d.toDateString();
     if (day !== lastDay) { html += `<div class="day">${fmtDay(d)}</div>`; lastDay = day; }
-    const n = list[i + 1], tail = !n || n.sender_id !== m.sender_id || new Date(n.created_at).toDateString() !== day || new Date(n.created_at) - d > 300000;
-    html += bubble(m, m.sender_id === S.me.id, tail);
+    if (st.unsent.has(m.id)) { html += `<div class="unsent">${m.sender_id === S.me.id ? 'Bạn' : esc(nm(S.profiles.get(m.sender_id)))} đã thu hồi một tin nhắn</div>`; return; }
+    const n = vis[i + 1], tail = !n || n.sender_id !== m.sender_id || st.unsent.has(n.id) || new Date(n.created_at).toDateString() !== day || new Date(n.created_at) - d > 300000;
+    html += bubble(m, m.sender_id === S.me.id, tail, st);
   });
-  const lastMine = [...list].reverse().find((m) => m.sender_id === S.me.id);
+  const lastMine = [...list].reverse().find((m) => m.sender_id === S.me.id && !st.unsent.has(m.id));
   if (lastMine && list.at(-1) === lastMine) html += `<div class="seen">${lastMine.pending ? 'Đang gửi…' : lastMine.read_at ? 'Đã xem ' + hhmm(lastMine.read_at) : 'Đã gửi'}</div>`;
+  if (S.typing.get(conv.id) > now - 5000) html += '<div class="typing"><i></i><i></i><i></i></div>';
   box.innerHTML = html;
   if (scroll || near) box.scrollTop = box.scrollHeight;
 }
+
+/* ---------- Soạn tin: trả lời / sửa ---------- */
 const txt = $('#txt');
-txt.addEventListener('input', () => { txt.style.height = 'auto'; txt.style.height = Math.min(txt.scrollHeight, 140) + 'px'; $('#sendBtn').disabled = !txt.value.trim(); });
+function syncComposer() { const has = !!txt.value.trim(); $('#sendBtn').hidden = !has && !S.editing; $('#micBtn').hidden = has || !!S.editing; }
+function setRbar() {
+  const r = $('#rbar');
+  if (S.editing) r.innerHTML = `<div class="rt"><b>Sửa tin nhắn</b><span>${esc(S.editing.text)}</span></div><button class="cbtn" id="rbX" aria-label="Huỷ">${ICON('x')}</button>`;
+  else if (S.replyTo) r.innerHTML = `<div class="rt"><b>Trả lời ${esc(S.replyTo.who === S.me.id ? 'chính bạn' : nm(S.profiles.get(S.replyTo.who)))}</b><span>${esc(S.replyTo.snip)}</span></div><button class="cbtn" id="rbX" aria-label="Huỷ">${ICON('x')}</button>`;
+  r.hidden = !S.editing && !S.replyTo;
+  if (!r.hidden) $('#rbX').onclick = () => { if (S.editing) { txt.value = ''; txt.style.height = 'auto'; } S.editing = null; S.replyTo = null; setRbar(); syncComposer(); };
+}
+let typingSent = 0;
+txt.addEventListener('input', () => {
+  txt.style.height = 'auto'; txt.style.height = Math.min(txt.scrollHeight, 140) + 'px'; syncComposer();
+  if (!DEMO && S.active && txt.value && Date.now() - typingSent > 3000) { typingSent = Date.now(); sendSignal(otherId(S.active), S.active, { t: 'typing' }).catch(() => {}); }
+});
 txt.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && matchMedia('(pointer:fine)').matches) { e.preventDefault(); $('#composer').requestSubmit(); } });
 $('#composer').onsubmit = (e) => {
-  e.preventDefault(); const text = txt.value.trim(); if (!text || !S.active) return;
-  txt.value = ''; txt.style.height = 'auto'; $('#sendBtn').disabled = true;
-  sendBody(S.active, { t: 'text', text }, 'text');
+  e.preventDefault(); const text = txt.value.trim(); if (!S.active) return;
+  if (S.editing) {
+    if (text && text !== S.editing.text) sendBody(S.active, { t: 'edit', target: S.editing.id, text }, 'meta');
+    S.editing = null; txt.value = ''; txt.style.height = 'auto'; setRbar(); syncComposer(); return;
+  }
+  if (!text) return;
+  const body = { t: 'text', text };
+  if (S.replyTo) body.reply = S.replyTo;
+  S.replyTo = null; setRbar();
+  txt.value = ''; txt.style.height = 'auto'; syncComposer(); typingSent = 0;
+  sendBody(S.active, body, 'text');
 };
-async function sendBody(conv, body, kind) {
+function addTemp(conv, body, kind) {
   const temp = { id: 'tmp-' + crypto.randomUUID(), conversation_id: conv.id, sender_id: S.me.id, kind, created_at: new Date().toISOString(), body, pending: !DEMO };
-  if (conv.ttl_seconds) temp.expires_at = new Date(Date.now() + conv.ttl_seconds * 1000).toISOString();
-  addMsg(temp, false);
-  if (DEMO) { if (kind === 'text') demoReply(conv); return; }
-  try {
-    const sealed = await seal(await convKey(conv), body);
-    const { data, error } = await sb.from('hd_messages').insert({ conversation_id: conv.id, sender_id: S.me.id, kind, ...sealed }).select().single();
-    if (error) throw error;
-    Object.assign(temp, data, { body, pending: false });
-    if (S.active?.id === conv.id) renderMsgs();
-    notify(otherId(conv), 'message', conv.id);
-  } catch { temp.pending = false; temp.body = { t: 'text', text: body.text ? body.text + '  ⚠︎ chưa gửi được' : '⚠︎ chưa gửi được' }; renderMsgs(); }
+  if (conv.ttl_seconds && kind !== 'meta') temp.expires_at = new Date(Date.now() + conv.ttl_seconds * 1000).toISOString();
+  addMsg(temp, false); return temp;
 }
+async function persist(temp, conv, body, kind) {
+  const sealed = await seal(await convKey(conv), body);
+  const { data, error } = await sb.from('hd_messages').insert({ conversation_id: conv.id, sender_id: S.me.id, kind, ...sealed }).select().single();
+  if (error) throw error;
+  Object.assign(temp, data, { body, pending: false });
+  if (S.active?.id === conv.id) renderMsgs();
+  if (kind !== 'meta') notify(otherId(conv), 'message', conv.id);
+}
+async function sendBody(conv, body, kind) {
+  const temp = addTemp(conv, body, kind);
+  if (DEMO) { if (kind === 'text') demoReply(conv); return temp; }
+  try { await persist(temp, conv, body, kind); }
+  catch { temp.pending = false; if (kind === 'meta') { const l = S.msgs.get(conv.id); l?.splice(l.indexOf(temp), 1); toast('Không gửi được'); } else temp.body = { t: 'text', text: (body.text || '') + '  ⚠︎ chưa gửi được' }; renderMsgs(); }
+  return temp;
+}
+
+/* ---------- Ảnh, video, tệp đính kèm (mã hoá đầu-cuối) ---------- */
+const MAXF = 25 * 1024 * 1024, fileCache = new Map();
+async function loadImg(file) {
+  try { return await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch { return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('Không đọc được ảnh')); im.src = URL.createObjectURL(file); }); }
+}
+function drawTo(src, max) {
+  const W = src.videoWidth || src.naturalWidth || src.width, H = src.videoHeight || src.naturalHeight || src.height, k = Math.min(1, max / Math.max(W, H));
+  const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W * k)); c.height = Math.max(1, Math.round(H * k));
+  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); return { c, W, H };
+}
+async function processImage(file, thumbOnly) {
+  const src = await loadImg(file), t = drawTo(src, 360), thumb = t.c.toDataURL('image/jpeg', 0.7);
+  if (thumbOnly) return { w: t.W, h: t.H, thumb };
+  const big = drawTo(src, 2048).c, blob = await new Promise((r) => big.toBlob(r, 'image/jpeg', 0.86));
+  return { blob, w: t.W, h: t.H, thumb };
+}
+function videoThumb(file) {
+  return new Promise((res, rej) => {
+    const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = URL.createObjectURL(file);
+    v.onloadeddata = () => { v.currentTime = Math.min(0.5, (v.duration || 1) / 2); };
+    v.onseeked = () => { const t = drawTo(v, 360); res({ w: t.W, h: t.H, thumb: t.c.toDataURL('image/jpeg', 0.7) }); };
+    v.onerror = () => rej(new Error('video')); setTimeout(() => rej(new Error('timeout')), 6000);
+  });
+}
+async function sendFile(file, extra = {}) {
+  const conv = S.active; if (!conv) return;
+  let blob = file, mime = file.type || 'application/octet-stream', name = file.name || 'tep', meta = {};
+  if (isImg(mime) && mime !== 'image/gif') { const r = await processImage(file); blob = r.blob; mime = 'image/jpeg'; name = name.replace(/\.[^.]+$/, '') + '.jpg'; meta = { w: r.w, h: r.h, thumb: r.thumb }; }
+  else if (mime === 'image/gif') { const r = await processImage(file, true); meta = { w: r.w, h: r.h, thumb: r.thumb }; }
+  else if (mime.startsWith('video/')) { const r = await videoThumb(file).catch(() => null); if (r) meta = r; }
+  if (blob.size > MAXF) throw new Error('tệp lớn hơn 25 MB');
+  const body = { t: 'file', name, mime, size: blob.size, ...meta, ...extra };
+  const temp = addTemp(conv, body, 'file'); temp.localUrl = URL.createObjectURL(blob);
+  if (DEMO) { temp.pending = false; renderMsgs(); return; }
+  try {
+    const key = crypto.getRandomValues(new Uint8Array(32)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const k = await crypto.subtle.importKey('raw', key, 'AES-GCM', false, ['encrypt']);
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, await blob.arrayBuffer());
+    const path = `${conv.id}/${crypto.randomUUID()}`;
+    const { error } = await sb.storage.from('hd-files').upload(path, new Blob([ct], { type: 'application/octet-stream' }), { contentType: 'application/octet-stream', upsert: false });
+    if (error) throw error;
+    Object.assign(body, { path, key: b64(key), fiv: b64(iv) });
+    await persist(temp, conv, body, 'file');
+  } catch (e) {
+    const l = S.msgs.get(conv.id); l?.splice(l.indexOf(temp), 1); renderMsgs();
+    throw e;
+  }
+}
+async function sendFiles(files) {
+  for (const f of files) { try { await sendFile(f); } catch (e) { toast(`Không gửi được ${f.name}: ${e.message || e}`, 4000); } }
+}
+const PREVIEWABLE = (mime) => isImg(mime) || /^(video|audio)\//.test(mime || '');
+async function fileUrl(m) {
+  if (m.localUrl) return m.localUrl;
+  if (fileCache.has(m.id)) return fileCache.get(m.id);
+  const b = m.body; if (!b?.path) throw new Error('Tệp không còn');
+  const { data, error } = await sb.storage.from('hd-files').download(b.path);
+  if (error) throw new Error('Không tải được tệp (có thể đã bị xoá)');
+  const k = await crypto.subtle.importKey('raw', ub64(b.key), 'AES-GCM', false, ['decrypt']);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: ub64(b.fiv) }, k, await data.arrayBuffer());
+  const url = URL.createObjectURL(new Blob([pt], { type: PREVIEWABLE(b.mime) ? b.mime : 'application/octet-stream' }));
+  fileCache.set(m.id, url); return url;
+}
+async function shareFile(m) {
+  try {
+    const url = await fileUrl(m), blob = await (await fetch(url)).blob(), f = new File([blob], m.body.name || 'tep', { type: blob.type });
+    if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch {} return; }
+    const a = document.createElement('a'); a.href = url; a.download = m.body.name || 'tep'; document.body.appendChild(a); a.click(); a.remove();
+  } catch (e) { toast(e.message || 'Không mở được tệp'); }
+}
+async function openViewer(m) {
+  const b = m.body, isVid = b.mime?.startsWith('video/'), th = safeThumb(b.thumb);
+  const el = document.createElement('div'); el.className = 'viewer';
+  el.innerHTML = `<div class="vbar"><button class="vx" aria-label="Đóng">${ICON('x')}</button><span>${esc(b.name || '')}</span><button class="vs" aria-label="Lưu hoặc chia sẻ">${ICON('share')}</button></div><div class="vbody">${th && !isVid ? `<img src="${th}" alt="">` : ''}<span class="spin"></span></div>`;
+  document.body.appendChild(el);
+  const close = () => { el.remove(); document.removeEventListener('keydown', esc_); };
+  const esc_ = (e) => e.key === 'Escape' && close(); document.addEventListener('keydown', esc_);
+  el.querySelector('.vx').onclick = close; el.querySelector('.vs').onclick = () => shareFile(m);
+  let y0 = null; el.addEventListener('touchstart', (e) => (y0 = e.touches[0].clientY), { passive: true });
+  el.addEventListener('touchend', (e) => { if (y0 !== null && e.changedTouches[0].clientY - y0 > 120) close(); y0 = null; });
+  try {
+    const url = await fileUrl(m), body = el.querySelector('.vbody');
+    body.innerHTML = isVid ? `<video src="${url}" controls playsinline autoplay></video>` : `<img src="${url}" alt="">`;
+  } catch (e) { el.querySelector('.vbody').innerHTML = `<div style="color:#fff;opacity:.8;padding:20px;text-align:center">${esc(e.message)}</div>`; }
+}
+function attachSheet() {
+  sheet(`<h2>Đính kèm</h2><div class="group attsheet">
+    <button class="item" data-pick="pickMedia"><span class="ic">${ICON('image')}</span><span class="grow">Ảnh và video<small>Chọn nhiều ảnh cùng lúc</small></span></button>
+    <button class="item" data-pick="pickCam"><span class="ic">${ICON('camera')}</span><span class="grow">Chụp ảnh</span></button>
+    <button class="item" data-pick="pickFile"><span class="ic">${ICON('file')}</span><span class="grow">Tệp<small>PDF, Word, Excel… tối đa 25 MB</small></span></button></div>
+    <p class="note">Ảnh và tệp được mã hoá trên máy trước khi tải lên. Máy chủ chỉ lưu bản mã hoá.</p>`, {
+    onMount(el, close) { el.querySelectorAll('[data-pick]').forEach((b) => (b.onclick = () => { close(); $('#' + b.dataset.pick).click(); })); } });
+}
+['pickMedia', 'pickCam', 'pickFile'].forEach((id) => ($('#' + id).onchange = (e) => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) sendFiles(fs); }));
+$('#attBtn').onclick = attachSheet;
+// Kéo thả tệp vào khung chat (máy tính)
+$('#chat').addEventListener('dragover', (e) => { if (S.active) e.preventDefault(); });
+$('#chat').addEventListener('drop', (e) => { if (!S.active) return; e.preventDefault(); const fs = [...(e.dataTransfer?.files || [])]; if (fs.length) sendFiles(fs); });
+txt.addEventListener('paste', (e) => { const fs = [...(e.clipboardData?.files || [])]; if (fs.length) { e.preventDefault(); sendFiles(fs); } });
+
+/* ---------- Tin nhắn thoại ---------- */
+const Rec = { mr: null, chunks: [], start: 0, timer: null, stream: null, mime: '' };
+async function startRec() {
+  if (!S.active) return;
+  try { Rec.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+  catch { return toast('Không truy cập được micro. Hãy cho phép trong Cài đặt.'); }
+  Rec.mime = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find((t) => window.MediaRecorder?.isTypeSupported?.(t)) || '';
+  try { Rec.mr = new MediaRecorder(Rec.stream, Rec.mime ? { mimeType: Rec.mime } : undefined); } catch { Rec.stream.getTracks().forEach((t) => t.stop()); return toast('Thiết bị không hỗ trợ ghi âm'); }
+  Rec.chunks = []; Rec.mr.ondataavailable = (e) => e.data.size && Rec.chunks.push(e.data);
+  Rec.mr.start(250); Rec.start = Date.now();
+  $('#composer').hidden = true; $('#recbar').hidden = false; $('#recTime').textContent = '0:00';
+  Rec.timer = setInterval(() => { const s2 = (Date.now() - Rec.start) / 1000; $('#recTime').textContent = dur(s2); if (s2 >= 120) stopRec(true); }, 250);
+}
+function stopRec(send) {
+  if (!Rec.mr) return;
+  clearInterval(Rec.timer); const d = Math.round((Date.now() - Rec.start) / 1000), mr = Rec.mr; Rec.mr = null;
+  mr.onstop = () => {
+    Rec.stream.getTracks().forEach((t) => t.stop());
+    if (send && d >= 1) {
+      const type = (mr.mimeType || Rec.mime || 'audio/mp4').split(';')[0], ext = type.includes('webm') ? 'webm' : 'm4a';
+      sendFile(new File(Rec.chunks, `ghi-am-${Date.now()}.${ext}`, { type }), { voice: true, dur: d }).catch((e) => toast('Không gửi được ghi âm: ' + (e.message || e)));
+    } else if (send) toast('Ghi âm quá ngắn');
+  };
+  mr.stop(); $('#recbar').hidden = true; $('#composer').hidden = false;
+}
+$('#micBtn').onclick = startRec;
+$('#recSend').onclick = () => stopRec(true);
+$('#recCancel').onclick = () => stopRec(false);
+let voiceAudio = null, voiceBtn = null;
+async function playVoice(el, m) {
+  const btn = el.querySelector('.vp'), bar = el.querySelector('.vtrack i');
+  if (voiceAudio && voiceBtn === btn) { if (voiceAudio.paused) voiceAudio.play(); else voiceAudio.pause(); return; }
+  if (voiceAudio) { voiceAudio.pause(); voiceBtn?.querySelector('use')?.setAttribute('href', '#i-play'); }
+  try {
+    const a = new Audio(await fileUrl(m)); voiceAudio = a; voiceBtn = btn;
+    a.onplay = () => btn.querySelector('use').setAttribute('href', '#i-pause');
+    a.onpause = () => btn.querySelector('use').setAttribute('href', '#i-play');
+    a.ontimeupdate = () => { const d = a.duration && isFinite(a.duration) ? a.duration : m.body.dur || 1; bar.style.width = Math.min(100, (a.currentTime / d) * 100) + '%'; };
+    a.onended = () => { bar.style.width = '0%'; voiceAudio = null; voiceBtn = null; btn.querySelector('use').setAttribute('href', '#i-play'); };
+    await a.play();
+  } catch (e) { toast(e.message || 'Không phát được'); }
+}
+
+/* ---------- Nhấn giữ tin nhắn: thả cảm xúc, trả lời, sao chép, sửa, thu hồi ---------- */
+const findMsg = (id) => (S.msgs.get(S.active?.id) || []).find((m) => m.id === id);
+function openCtx(mid) {
+  const m = findMsg(mid); if (!m || m.pending) return;
+  const conv = S.active, mine = m.sender_id === S.me.id, b = m.body || {}, all = S.msgs.get(conv.id), st = metaState(all);
+  if (st.unsent.has(m.id)) return;
+  const myRx = st.rx.get(m.id)?.get(S.me.id), age = Date.now() - new Date(m.created_at).getTime();
+  const text = st.edits.get(m.id) ?? b.text;
+  const snip = b.t === 'file' ? preview(m) : b.t === 'call' ? preview(m) : (text || '').slice(0, 100);
+  const items = [['reply', 'Trả lời', 'reply']];
+  if (b.t === 'text') items.push(['copy', 'Sao chép', 'copy']);
+  if (b.t === 'file' && !b.voice) items.push(['save', 'Lưu / Chia sẻ', 'share']);
+  if (mine && b.t === 'text' && age < 15 * 60000) items.push(['edit', 'Sửa', 'edit']);
+  if (mine && (b.t === 'text' || b.t === 'file') && age < 2 * 60000) items.push(['unsend', 'Thu hồi', 'undo', 'danger']);
+  const el = document.createElement('div'); el.className = 'ctx';
+  el.innerHTML = `<div class="cbg"></div><div class="cbox ${mine ? 'me' : 'them'}"><div class="rxbar">${EMO.map((e) => `<button data-e="${e}" class="${e === myRx ? 'on' : ''}">${e}</button>`).join('')}</div>
+    <div class="cprev">${bubble(m, mine, true, { rx: new Map(), edits: st.edits, unsent: new Set() })}</div>
+    <div class="cmenu">${items.map(([k, l, ic, cl]) => `<button data-k="${k}" class="${cl || ''}">${l}${ICON(ic)}</button>`).join('')}</div></div>`;
+  document.body.appendChild(el);
+  const close = () => el.remove();
+  el.querySelector('.cbg').onclick = close;
+  el.querySelectorAll('[data-e]').forEach((x) => (x.onclick = () => { close(); sendBody(conv, { t: 'react', target: m.id, emoji: x.dataset.e === myRx ? null : x.dataset.e }, 'meta'); }));
+  el.querySelectorAll('[data-k]').forEach((x) => (x.onclick = async () => {
+    close(); const k = x.dataset.k;
+    if (k === 'reply') { S.editing = null; S.replyTo = { id: m.id, who: m.sender_id, snip }; setRbar(); syncComposer(); txt.focus(); }
+    if (k === 'copy') { try { await navigator.clipboard.writeText(text); toast('Đã sao chép'); } catch { toast('Không sao chép được'); } }
+    if (k === 'save') shareFile(m);
+    if (k === 'edit') { S.replyTo = null; S.editing = { id: m.id, text }; txt.value = text; txt.dispatchEvent(new Event('input')); setRbar(); syncComposer(); txt.focus(); }
+    if (k === 'unsend') {
+      await sendBody(conv, { t: 'unsend', target: m.id }, 'meta');
+      if (!DEMO) { sb.from('hd_messages').delete().eq('id', m.id).then(() => {}); if (b.path) sb.storage.from('hd-files').remove([b.path]).then(() => {}); }
+    }
+  }));
+}
+(() => {
+  const box = $('#msgs'); let lp = null, sx0 = 0, sy0 = 0;
+  box.addEventListener('touchstart', (e) => { const t = e.target.closest('[data-mid]'); if (!t) return; sx0 = e.touches[0].clientX; sy0 = e.touches[0].clientY; lp = setTimeout(() => { lp = 'fired'; navigator.vibrate?.(10); openCtx(t.dataset.mid); }, 430); }, { passive: true });
+  box.addEventListener('touchmove', (e) => { if (lp && lp !== 'fired' && (Math.abs(e.touches[0].clientX - sx0) > 8 || Math.abs(e.touches[0].clientY - sy0) > 8)) { clearTimeout(lp); lp = null; } }, { passive: true });
+  box.addEventListener('touchend', (e) => { if (lp === 'fired') e.preventDefault(); else clearTimeout(lp); lp = null; });
+  box.addEventListener('contextmenu', (e) => { const t = e.target.closest('[data-mid]'); if (t) { e.preventDefault(); openCtx(t.dataset.mid); } });
+  box.addEventListener('dblclick', (e) => { const t = e.target.closest('[data-mid]'); if (t) openCtx(t.dataset.mid); });
+  box.addEventListener('click', (e) => {
+    if (e.target.closest('a,[data-act]')) return;
+    const g = e.target.closest('[data-goto]'); if (g) { const el = box.querySelector(`[data-mid="${CSS.escape(g.dataset.goto)}"]`); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); } return; }
+    const v = e.target.closest('[data-view]'); if (v) { const m = findMsg(v.dataset.view); if (m) openViewer(m); return; }
+    const d = e.target.closest('[data-dl]'); if (d) { const m = findMsg(d.dataset.dl); if (m) shareFile(m); return; }
+    const vo = e.target.closest('[data-voice]'); if (vo && e.target.closest('.vp, .vtrack')) { const m = findMsg(vo.dataset.voice); if (m) playVoice(vo, m); }
+  });
+})();
 function demoReply(conv) {
   setTimeout(() => {
     const r = ['Ok nha 👌', 'Để mình xem rồi báo lại', 'Hay quá!', 'Đã nhận 👍'][Math.floor(Math.random() * 4)];
@@ -1082,6 +1447,11 @@ async function sendSignal(toId, conv, data) {
 async function onSignal(p) {
   const conv = await fetchConv(p.conv); if (!conv || otherId(conv) !== p.from) return;
   const d = await unseal(await convKey(conv), p.ciphertext, p.iv); if (!d) return; // không giải mã được = giả mạo → bỏ qua
+  if (d.t === 'typing') {
+    S.typing.set(conv.id, Date.now()); if (S.active?.id === conv.id) renderMsgs(); renderHome();
+    setTimeout(() => { if (Date.now() - (S.typing.get(conv.id) || 0) >= 5000) { S.typing.delete(conv.id); if (S.active?.id === conv.id) renderMsgs(); renderHome(); } }, 5100);
+    return;
+  }
   if (d.t === 'offer') {
     if (S.ended.has(d.id) || Call.id === d.id) return;
     if (Call.state !== 'idle') return sendSignal(p.from, conv, { t: 'busy', id: d.id });
@@ -1095,6 +1465,13 @@ async function onSignal(p) {
     if (Call.caller) logCall('declined'); toast(d.t === 'busy' ? 'Người nhận đang bận' : 'Cuộc gọi bị từ chối'); endCall();
   } else if (d.t === 'bye') {
     if (Call.caller) logCall(Call.state === 'active' ? 'done' : 'cancelled'); endCall();
+  } else if (d.t === 'reoffer' && Call.pc) { // bên kia bật camera giữa cuộc gọi
+    await Call.pc.setRemoteDescription({ type: 'offer', sdp: d.sdp });
+    await Call.pc.setLocalDescription(await Call.pc.createAnswer()); await waitIce(Call.pc);
+    sendSignal(Call.peer, Call.conv, { t: 'reanswer', id: Call.id, sdp: Call.pc.localDescription.sdp });
+    if (d.video) { Call.video = true; showCallUI(); }
+  } else if (d.t === 'reanswer' && Call.pc) {
+    await Call.pc.setRemoteDescription({ type: 'answer', sdp: d.sdp });
   }
 }
 function waitIce(pc) {
@@ -1106,11 +1483,11 @@ function waitIce(pc) {
 }
 function createPC() {
   const pc = new RTCPeerConnection({ iceServers: ICE });
-  pc.ontrack = (e) => { const rv = $('#rv'); if (rv.srcObject !== e.streams[0]) { rv.srcObject = e.streams[0]; rv.play().catch(() => {}); } };
+  pc.ontrack = (e) => { const rv = $('#rv'), st = e.streams[0] || new MediaStream([e.track]); rv.srcObject = null; rv.srcObject = st; rv.play().catch(() => {}); if (e.track.kind === 'video') { Call.video = true; showCallUI(); } };
   pc.onconnectionstatechange = () => {
     if (pc.connectionState === 'connected' && Call.state !== 'active') {
       Call.state = 'active'; Call.started = Date.now(); ringtone(false); $('#call').classList.add('active');
-      Call.tick = setInterval(() => setStatus(dur((Date.now() - Call.started) / 1000)), 1000); setStatus('0:00');
+      Call.tick = setInterval(() => setStatus(dur((Date.now() - Call.started) / 1000)), 1000); setStatus('0:00'); armHide();
     }
     if (pc.connectionState === 'failed') { toast('Mất kết nối cuộc gọi'); hangup(); }
   };
@@ -1164,20 +1541,33 @@ function endCall() {
   if (Call.id) S.ended.add(Call.id);
   Object.assign(Call, { state: 'idle', pc: null, local: null, id: null, offer: null, started: 0 });
   $('#rv').srcObject = null; $('#lv').srcObject = null;
-  const el = $('#call'); el.hidden = true; el.className = '';
+  const el = $('#call'); el.hidden = true; el.className = ''; clearTimeout(hideT); $('#lv').style.transform = '';
   $('#bMute').classList.remove('on'); $('#bCam').classList.remove('on');
 }
 function showCallUI() {
   const el = $('#call'), p = S.profiles.get(Call.peer);
   el.hidden = false; el.classList.toggle('video', Call.video);
+  const hasLocalVid = !!Call.local?.getVideoTracks().length;
+  el.classList.toggle('novid', !hasLocalVid);
+  if (![...el.classList].some((c) => c.startsWith('c-'))) el.classList.add('c-tr');
   $('#callAv').innerHTML = avatar(p, 120); $('#callName').textContent = nm(p);
   $('#ctlIncoming').hidden = Call.state !== 'incoming'; $('#ctlActive').hidden = Call.state === 'incoming';
-  $('#bCam').hidden = $('#bFlip').hidden = !Call.video;
+  $('#bCam').hidden = false; $('#bFlip').hidden = !hasLocalVid;
   if (Call.state === 'incoming') setStatus(Call.video ? 'Cuộc gọi video đến…' : 'Cuộc gọi thoại đến…');
 }
 const setStatus = (s) => ($('#callStatus').textContent = s);
 function toggleMute() { const t = Call.local?.getAudioTracks()[0]; if (!t) return; t.enabled = !t.enabled; const b = $('#bMute'); b.classList.toggle('on', !t.enabled); b.querySelector('use').setAttribute('href', t.enabled ? '#i-mic' : '#i-micoff'); }
-function toggleCam() { const t = Call.local?.getVideoTracks()[0]; if (!t) return; t.enabled = !t.enabled; const b = $('#bCam'); b.classList.toggle('on', !t.enabled); b.querySelector('use').setAttribute('href', t.enabled ? '#i-video' : '#i-videooff'); }
+async function upgradeVideo() {
+  if (Call.state !== 'active' || !Call.pc) return toast('Hãy đợi cuộc gọi kết nối rồi bật camera');
+  try {
+    const s2 = await navigator.mediaDevices.getUserMedia({ video: { facingMode: Call.facing, width: { ideal: 1280 }, height: { ideal: 720 } } }), vt = s2.getVideoTracks()[0];
+    Call.local.addTrack(vt); Call.pc.addTrack(vt, Call.local); $('#lv').srcObject = Call.local;
+    Call.video = true; showCallUI();
+    await Call.pc.setLocalDescription(await Call.pc.createOffer()); await waitIce(Call.pc);
+    sendSignal(Call.peer, Call.conv, { t: 'reoffer', id: Call.id, video: true, sdp: Call.pc.localDescription.sdp });
+  } catch { toast('Không bật được camera'); }
+}
+function toggleCam() { const t = Call.local?.getVideoTracks()[0]; if (!t) return upgradeVideo(); t.enabled = !t.enabled; const b = $('#bCam'); b.classList.toggle('on', !t.enabled); b.querySelector('use').setAttribute('href', t.enabled ? '#i-video' : '#i-videooff'); }
 async function flipCam() {
   if (!Call.local) return;
   Call.facing = Call.facing === 'user' ? 'environment' : 'user';
@@ -1188,6 +1578,23 @@ async function flipCam() {
     $('#lv').style.transform = Call.facing === 'user' ? 'scaleX(-1)' : 'none';
   } catch { toast('Không đổi được camera'); }
 }
+/* Khung hình nhỏ: chạm để đổi, kéo để đặt góc; chạm màn hình để ẩn/hiện nút (giống FaceTime) */
+let hideT;
+function armHide() { clearTimeout(hideT); const el = $('#call'); el.classList.remove('hidectl'); if (Call.video && Call.state === 'active') hideT = setTimeout(() => el.classList.add('hidectl'), 5000); }
+(() => {
+  const call = $('#call'); let drag = null;
+  const pipEl = () => (call.classList.contains('swap') ? $('#rv') : $('#lv'));
+  call.addEventListener('pointerdown', (e) => { const pip = pipEl(); if (e.target !== pip) return; drag = { x: e.clientX, y: e.clientY, moved: false, pip }; pip.setPointerCapture?.(e.pointerId); });
+  call.addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true; if (drag.moved) { drag.pip.style.transition = 'none'; drag.pip.style.transform = `translate(${dx}px,${dy}px)${drag.pip.id === 'lv' && Call.facing === 'user' ? ' scaleX(-1)' : ''}`; } });
+  call.addEventListener('pointerup', (e) => {
+    if (!drag) return; const { pip, moved } = drag; drag = null; pip.style.transition = '';
+    pip.style.transform = pip.id === 'lv' && Call.facing === 'user' ? 'scaleX(-1)' : '';
+    if (!moved) { if (Call.video && Call.state === 'active' && Call.local?.getVideoTracks().length) call.classList.toggle('swap'); armHide(); return; }
+    const top = e.clientY < innerHeight / 2, left = e.clientX < innerWidth / 2;
+    ['c-tl', 'c-tr', 'c-bl', 'c-br'].forEach((c) => call.classList.remove(c)); call.classList.add(`c-${top ? 't' : 'b'}${left ? 'l' : 'r'}`);
+  });
+  call.addEventListener('click', (e) => { if (e.target.closest('.cb') || e.target === pipEl()) return; if (Call.video && Call.state === 'active') { if (call.classList.contains('hidectl')) armHide(); else { clearTimeout(hideT); call.classList.add('hidectl'); } } });
+})();
 let ringCtx, ringT;
 function ringtone(on) {
   clearInterval(ringT); if (!on) return;

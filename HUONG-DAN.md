@@ -59,10 +59,23 @@ TURN: [{ urls: 'turn:global.relay.metered.ca:443?transport=tcp', username: '...'
 - Khoá app: mở bằng mật khẩu tài khoản hoặc Face ID / Touch ID / vân tay; chọn tự khoá ngay, sau 1 phút hoặc 5 phút.
 - Tin nhắn tự huỷ (1 giờ / 1 ngày / 7 ngày) và **mã an toàn** để xác minh người đối diện.
 
+## Tính năng giống iMessage và FaceTime
+
+**Nhắn tin**
+- Gửi ảnh, video và tệp tối đa 25 MB (nút **+**, kéo thả hoặc dán). Ảnh được thu nhỏ để gửi nhanh, chạm vào để xem toàn màn hình, lưu hoặc chia sẻ. Tệp được mã hoá trên máy trước khi tải lên bucket riêng `hd-files`.
+- Tin nhắn thoại: chạm micro để ghi, tối đa 2 phút.
+- Nhấn giữ một tin nhắn để thả cảm xúc (❤️ 👍 👎 😂 ‼️ ❓), trả lời trích dẫn, sao chép, lưu tệp, sửa (trong 15 phút) hoặc thu hồi (trong 2 phút).
+- Hiện "đang soạn tin…", đánh dấu "Đã xem", biểu tượng cảm xúc phóng to, link bấm được.
+
+**Gọi điện**
+- Bật camera giữa cuộc gọi thoại để chuyển sang gọi video.
+- Chạm khung hình nhỏ để đổi khung chính và khung phụ, kéo khung nhỏ sang bất kỳ góc nào.
+- Trong cuộc gọi video, chạm màn hình để ẩn/hiện các nút (tự ẩn sau 5 giây).
+
 ## Giới hạn của bản PWA
 
 - Cuộc gọi đến khi app đang tắt chỉ hiện **thông báo** (không đổ chuông toàn màn hình như FaceTime). Nhấn vào thông báo trong vòng 45 giây để bắt máy.
-- Hiện hỗ trợ trò chuyện 1-1, chưa có nhóm và gửi ảnh/tệp.
+- Hiện hỗ trợ trò chuyện 1-1, chưa có nhóm chat. Tệp đính kèm của tin nhắn tự huỷ vẫn còn trong bucket (đã mã hoá) cho tới khi được dọn.
 - Đổi mật khẩu, đổi câu hỏi bảo mật hay email sau khi đã tạo tài khoản chưa có trong bản này.
 
 ---
